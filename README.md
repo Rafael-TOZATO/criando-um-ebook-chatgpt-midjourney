@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner-criando-um-ebook-chatgpt-midjourney.png" alt="Criando um E-book com ChatGPT e Midjourney Banner" width="100%">
+  <img src="1795839065296.gif" alt="Criando um E-book com ChatGPT e Midjourney — Ideias + IA em Forma de Conhecimento" title="Criando um E-book com ChatGPT e Midjourney — Ideias + IA em Forma de Conhecimento" width="100%">
 </p>
 
 <p align="center">
