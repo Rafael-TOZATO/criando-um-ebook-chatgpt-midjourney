@@ -193,8 +193,6 @@ O projeto explora a relação entre tecnologia, criatividade, organização e co
 
 ## 👤 Autor
 
-<div align="center">
-
 # Rafael Ornelas Tozato
 
 **Engenharia Química | Garantia da Qualidade | Governança 4.0**
