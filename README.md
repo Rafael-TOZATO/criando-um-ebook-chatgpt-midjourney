@@ -199,4 +199,4 @@ O projeto explora a relação entre tecnologia, criatividade, organização e co
 
 **Engenharia Química | Garantia da Qualidade | Governança 4.0**
 
-<a href="https://rafael-tozato-hub.vercel.app/"><img src="https://img.shields.io/badge/Hub_Profissional-Acessar-DBEAFE?style=flat-square&logo=vercel&logoColor
+
