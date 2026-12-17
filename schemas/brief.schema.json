@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ebook Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "target_audience", "tone_of_voice", "language", "chapters", "visual_style"],
+  "properties": {
+    "title": {"type": "string", "minLength": 3},
+    "target_audience": {"type": "string", "minLength": 3},
+    "tone_of_voice": {"type": "string", "minLength": 3},
+    "language": {"type": "string", "minLength": 2},
+    "chapters": {"type": "integer", "minimum": 1, "maximum": 40},
+    "visual_style": {"type": "string", "minLength": 8}
+  }
+}
