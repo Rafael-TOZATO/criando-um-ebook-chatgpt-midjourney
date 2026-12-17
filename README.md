@@ -197,4 +197,57 @@ O projeto explora a relação entre tecnologia, criatividade, organização e co
 
 **Engenharia Química | Garantia da Qualidade | Governança 4.0**
 
+## 🧰 11. Ferramenta Executável — E-book Builder CLI
+
+O repositório inclui agora um pipeline local em Python para transformar um briefing estruturado em JSON em um pacote editorial inicial, pronto para revisão. A execução offline não exige chaves de API e não realiza chamadas externas.
+
+### Pré-requisitos e instalação
+
+- Python 3.10 ou superior.
+- pip.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Configuração do briefing
+
+Copie `inputs/brief.example.json` para `inputs/brief.json` e ajuste os campos obrigatórios:
+
+- `title`: título provisório do e-book.
+- `target_audience`: público-alvo.
+- `tone_of_voice`: tom editorial.
+- `language`: idioma do conteúdo.
+- `chapters`: quantidade de capítulos, de 1 a 40.
+- `visual_style`: direção visual e paleta cromática.
+
+### Execução da CLI
+
+Geração determinística offline e validação integrada:
+
+```bash
+python scripts/ebook_builder.py --brief inputs/brief.json --dry-run --validate
+```
+
+Para definir outro diretório de saída:
+
+```bash
+python scripts/ebook_builder.py --brief inputs/brief.json --output output --dry-run --validate
+```
+
+### Artefatos gerados
+
+- `output/01_outline.json` e `output/01_outline.md`: sumário estruturado.
+- `output/02_chapters/`: esqueleto Markdown de cada capítulo, com objetivo, seções e chamada para ação.
+- `output/03_image_prompts.json` e `output/03_image_prompts.md`: prompts visuais consistentes com proporção `--ar 3:2`.
+- `output/04_metadata.json`: metadados SEO, sinopse, palavras-chave e checklist de publicação.
+
+### Quality Gate e testes
+
+```bash
+python scripts/ebook_builder.py --brief inputs/brief.json --dry-run --validate
+pytest -v
+```
+
+O comando `--validate` verifica os artefatos obrigatórios, a quantidade de capítulos, a estrutura dos JSONs, o schema de metadados e a presença de placeholders não resolvidos. A geração automatizada cria estrutura editorial e prompts; não substitui pesquisa, redação integral, revisão factual, licenciamento de imagens ou diagramação final. O `SKILL.md` contém instruções operacionais para Claude Code, Cursor, Codex CLI e Gemini CLI.
 
