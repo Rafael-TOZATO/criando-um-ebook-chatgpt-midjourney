@@ -7,7 +7,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ["title", "target_audience", "tone_of_voice", "language", "chapters", "visual_style"]
-PLACEHOLDERS = re.compile(r"\\b(TODO|TBD|INSERT_[A-Z0-9_]+|YOUR_[A-Z0-9_]+|PLACEHOLDER)\\b", re.I)
+PLACEHOLDERS = re.compile(r"\b(TODO|TBD|INSERT_[A-Z0-9_]+|YOUR_[A-Z0-9_]+|PLACEHOLDER)\b", re.I)
 
 class BriefError(ValueError):
     pass
@@ -54,7 +54,7 @@ def render_outline_md(outline: dict[str, Any]) -> str:
     lines = [f"# {outline['title']}", "", f"**Público-alvo:** {outline['audience']}  ", f"**Idioma:** {outline['language']}", "", "## Sumário"]
     for c in outline["chapters"]:
         lines += [f"{c['number']:02d}. {c['title']}", f"   - Objetivo: {c['objective']}"]
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 def build_prompts(brief: dict[str, Any], outline: dict[str, Any]) -> dict[str, Any]:
     style = brief["visual_style"]
@@ -65,8 +65,8 @@ def build_metadata(brief: dict[str, Any]) -> dict[str, Any]:
     return {"seo_title": brief["title"][:60], "subtitle": f"Um guia {brief['tone_of_voice']} para {brief['target_audience']}", "synopsis": f"{brief['title']} apresenta uma abordagem estruturada, em {brief['language']}, para {brief['target_audience']}. O conteúdo foi planejado para leitura, revisão editorial e aplicação prática.", "keywords": list(dict.fromkeys([*words, "ebook", "guia", "aprendizagem"])), "publication_checklist": ["Revisar precisão factual e referências", "Concluir o texto integral de cada capítulo", "Revisar ortografia, clareza e consistência", "Validar direitos de uso de imagens e fontes", "Conferir diagramação, acessibilidade e metadados", "Exportar e revisar o PDF/ePub final"]}
 
 def render_chapter(chapter: dict[str, Any], brief: dict[str, Any]) -> str:
-    sections = "\\n\\n".join(f"## {s}\\n\\nDesenvolva esta seção em tom {brief['tone_of_voice']}, considerando o público {brief['target_audience']}. Inclua explicações, exemplos verificáveis e transições claras." for s in chapter["sections"])
-    return f"# {chapter['title']}\\n\\n## Objetivo do capítulo\\n\\n{chapter['objective']}\\n\\n{sections}\\n\\n## Chamada para ação\\n\\n{chapter['cta']}\\n"
+    sections = "\n\n".join(f"## {s}\n\nDesenvolva esta seção em tom {brief['tone_of_voice']}, considerando o público {brief['target_audience']}. Inclua explicações, exemplos verificáveis e transições claras." for s in chapter["sections"])
+    return f"# {chapter['title']}\n\n## Objetivo do capítulo\n\n{chapter['objective']}\n\n{sections}\n\n## Chamada para ação\n\n{chapter['cta']}\n"
 
 def audit(output: Path, schema_path: Path, expected_chapters: int) -> list[str]:
     errors = []
@@ -97,19 +97,19 @@ def run(brief_path: Path, output: Path, dry_run: bool, validate: bool) -> int:
     prompts = build_prompts(brief, outline)
     metadata = build_metadata(brief)
     output.mkdir(parents=True, exist_ok=True)
-    (output/"01_outline.json").write_text(json.dumps(outline, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+    (output/"01_outline.json").write_text(json.dumps(outline, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     (output/"01_outline.md").write_text(render_outline_md(outline), encoding="utf-8")
     chapter_dir = output/"02_chapters"; chapter_dir.mkdir(exist_ok=True)
     for c in outline["chapters"]:
         (chapter_dir/f"chapter-{c['number']:02d}.md").write_text(render_chapter(c, brief), encoding="utf-8")
-    (output/"03_image_prompts.json").write_text(json.dumps(prompts, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
-    (output/"03_image_prompts.md").write_text("# Prompts visuais\\n\\n"+"\\n\\n".join(f"## Capítulo {p['chapter']}\\n\\n{p['prompt']}" for p in prompts["prompts"])+"\\n", encoding="utf-8")
-    (output/"04_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+    (output/"03_image_prompts.json").write_text(json.dumps(prompts, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    (output/"03_image_prompts.md").write_text("# Prompts visuais\n\n"+"\n\n".join(f"## Capítulo {p['chapter']}\n\n{p['prompt']}" for p in prompts["prompts"])+"\n", encoding="utf-8")
+    (output/"04_metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print(f"Artefatos gerados em {output} ({'offline/determinístico' if dry_run else 'modo local sem integrações externas'}).")
     if validate:
         errors = audit(output, ROOT/"schemas"/"metadata.schema.json", brief["chapters"])
         if errors:
-            print("QUALITY GATE: FAIL\\n- " + "\\n- ".join(errors), file=sys.stderr); return 1
+            print("QUALITY GATE: FAIL\n- " + "\n- ".join(errors), file=sys.stderr); return 1
         print("QUALITY GATE: PASS")
     return 0
 
