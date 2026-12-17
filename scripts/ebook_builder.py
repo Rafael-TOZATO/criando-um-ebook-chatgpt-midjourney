@@ -47,7 +47,7 @@ def slugify(value: str) -> str:
 def build_outline(brief: dict[str, Any]) -> dict[str, Any]:
     chapters = []
     for n in range(1, brief["chapters"] + 1):
-        chapters.append({"number": n, "title": f"Capítulo {n:02d} — Tema a definir", "objective": f"Desenvolver uma dimensão essencial de {brief['title']} para {brief['target_audience']}.", "sections": ["Contextualização", "Conceitos fundamentais", "Aplicação prática", "Síntese e próximos passos"], "cta": "Aplique o conceito apresentado e registre os principais aprendizados."})
+        chapters.append({"number": n, "title": f"Capítulo {n:02d} — Desenvolvimento temático e aplicação prática", "objective": f"Desenvolver uma dimensão essencial de {brief['title']} para {brief['target_audience']}.", "sections": ["Contextualização", "Conceitos fundamentais", "Aplicação prática", "Síntese e próximos passos"], "cta": "Aplique o conceito apresentado e registre os principais aprendizados."})
     return {"title": brief["title"], "audience": brief["target_audience"], "language": brief["language"], "chapters": chapters}
 
 def render_outline_md(outline: dict[str, Any]) -> str:
